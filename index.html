@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIFA World Cup Prize Money: 2022 vs 2026 — Payout Dashboard</title>
+<meta name="description" content="How FIFA's World Cup prize money grew from Qatar 2022 to the 2026 North America edition — and which teams gained the most, based on actual tournament results.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="FIFA World Cup Prize Money: 2022 vs 2026">
+<meta property="og:description" content="The prize pool nearly doubled and almost every team took home more — an interactive breakdown with real tournament data, charts, and code.">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚽</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="topnav">
+  <div class="wrap">
+    <div class="brand">🏆 World Cup Payout <span>Analyzer</span></div>
+    <nav>
+      <a href="#growth">The Growth Case</a>
+      <a href="#impact">Team Impact</a>
+      <a href="#explorer">Team Explorer</a>
+      <a href="#takeaways">Takeaways</a>
+      <a href="#code">Code &amp; Data</a>
+    </nav>
+    <button id="theme-toggle" class="copy-btn">🌙 Dark</button>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Data case study · Qatar 2022 → USA/Canada/Mexico 2026</span>
+    <h1>The World Cup prize pool<br>nearly <span class="accent">doubled</span> — and almost<br>every team got paid more.</h1>
+    <p class="lede">
+      A team-by-team breakdown of FIFA's official prize money structure across two
+      tournaments, built from real match results — not FIFA's nominal bracket assumption.
+    </p>
+    <div class="meta">32 teams (2022) → 48 teams (2026) · every figure below is computed from the underlying dataset, not estimated</div>
+    <div class="hero-ctas">
+      <a class="btn" href="#growth">See the numbers ↓</a>
+      <a class="btn secondary" href="#linkedin">Get the LinkedIn post</a>
+    </div>
+    <div id="kpi-row" class="kpi-row"></div>
+  </div>
+</header>
+
+<!-- ================= THE GROWTH CASE ================= -->
+<section id="growth">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">01 — The Growth Case</div>
+      <h2>Every finishing tier pays more in 2026</h2>
+      <p>FIFA didn't just add more teams — it raised the performance prize at nearly
+        every stage of the bracket, and added an entirely new paid round.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:24px">
+      <div class="chart-title">Performance prize by finishing stage</div>
+      <div class="chart-sub">Per-team prize money at each stage — the base guarantee (paid to every team regardless of result) is on top of these figures</div>
+      <div class="legend">
+        <div class="item"><span class="swatch y2022"></span>2022 Qatar (32 teams)</div>
+        <div class="item"><span class="swatch y2026"></span>2026 USA/Canada/Mexico (48 teams)</div>
+      </div>
+      <div id="tier-comparison-chart" class="bars"></div>
+    </div>
+
+    <div class="card">
+      <div class="chart-title">Total paid out per tier, across all teams</div>
+      <div class="chart-sub">Sum of every team's performance prize that finished in that tier — using the actual number of teams in each tier, not FIFA's theoretical even split</div>
+      <div class="legend">
+        <div class="item"><span class="swatch y2022"></span>2022 Qatar</div>
+        <div class="item"><span class="swatch y2026"></span>2026 USA/Canada/Mexico</div>
+      </div>
+      <div id="tier-totals-chart" class="bars"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEAM IMPACT ================= -->
+<section id="impact" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">02 — Team Impact</div>
+      <h2>More teams, more money — even for teams that didn't advance further</h2>
+      <p>26 nations played in both tournaments. Here's how their <em>total</em> payout
+        (base guarantee + performance prize) moved between 2022 and 2026.</p>
+    </div>
+
+    <div class="card">
+      <div class="chart-title">Total payout, 2022 → 2026, teams that played both tournaments</div>
+      <p id="movers-summary" class="chart-sub" style="margin-bottom:20px"></p>
+      <div class="legend">
+        <div class="item"><span class="swatch y2022"></span>2022 total payout</div>
+        <div class="item"><span class="swatch y2026"></span>2026 total payout</div>
+      </div>
+      <div class="dumbbell-head"><span>Team</span><span>Total payout</span><span style="text-align:right">Change</span></div>
+      <div id="movers-list" class="dumbbell-list"></div>
+    </div>
+
+    <div class="two-col" style="margin-top:24px">
+      <figure class="card">
+        <img src="assets/charts/chart_payout_distribution.png" alt="Box plot comparing the spread of total payouts across all 32 teams in 2022 vs all 48 teams in 2026">
+        <figcaption>Spread of total payouts across the full field each year. The 2026 field is wider (48 vs 32 teams) but the floor is much higher, thanks to the larger base guarantee.</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="assets/charts/chart_wins_vs_payout.png" alt="Scatter plot of total match wins versus total FIFA payout per team, 2022 and 2026">
+        <figcaption>Wins still correlate with payout — but the 2026 dots sit noticeably higher at every win count, showing the format-wide payout increase.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEAM EXPLORER ================= -->
+<section id="explorer">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">03 — Team Explorer</div>
+      <h2>Look up any team's earnings</h2>
+      <p>Pick a tournament year and a team to see exactly how their payout breaks down.</p>
+    </div>
+
+    <div class="explorer-controls">
+      <select id="explorer-year" aria-label="Tournament year">
+        <option value="2026">2026 — USA/Canada/Mexico (48 teams)</option>
+        <option value="2022">2022 — Qatar (32 teams)</option>
+      </select>
+      <select id="explorer-team" aria-label="Team"></select>
+    </div>
+
+    <div class="card team-card" id="team-card"></div>
+
+    <details class="card" id="full-table-details" style="margin-top:24px">
+      <summary style="cursor:pointer; font-weight:700; font-size:15px">Browse the full dataset — all 80 team-tournament rows</summary>
+      <div style="overflow-x:auto; margin-top:16px">
+        <table id="full-table" style="width:100%; border-collapse:collapse; font-size:13px; white-space:nowrap">
+          <thead>
+            <tr style="text-align:left; color:var(--text-muted); border-bottom:1px solid var(--border)">
+              <th style="padding:8px 10px">Team</th>
+              <th style="padding:8px 10px">Year</th>
+              <th style="padding:8px 10px">Group</th>
+              <th style="padding:8px 10px">Furthest stage</th>
+              <th style="padding:8px 10px">Record (W-D-L)</th>
+              <th style="padding:8px 10px">Base guarantee</th>
+              <th style="padding:8px 10px">Performance prize</th>
+              <th style="padding:8px 10px">Total payout</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= TAKEAWAYS ================= -->
+<section id="takeaways" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">04 — Key Takeaways</div>
+      <h2>What the data actually shows</h2>
+    </div>
+    <div class="takeaways">
+      <div class="takeaway"><b>The nominal prize pool nearly doubled</b> — FIFA's official figures went from $440M (2022) to $871M (2026), a <b>+98%</b> increase, driven mainly by the field expanding from 32 to 48 teams.</div>
+      <div class="takeaway"><b>Base guarantees grew far faster than performance prizes</b> — from $1.5M to $12.5M per qualified team (<b>+733%</b>), reflecting FIFA's decision to raise the floor for every nation, not just those who go deep.</div>
+      <div class="takeaway"><b>The champion's payout grew fastest in absolute terms</b> — Spain's 2026 total ($62.5M) is well above Argentina's 2022 total ($43.5M), even after accounting for the larger base guarantee.</div>
+      <div class="takeaway"><b>Every performance tier grew except Group Stage</b>, which held flat at $9M — meaning an early exit earns relatively less of the overall pie in 2026 than it did in 2022.</div>
+      <div class="takeaway"><b>The new Round of 32 is the biggest structural change</b> — it spreads the performance pool across an extra tier, which is part of why Quarterfinal prize money (+11.8%) grew more slowly than Round of 16 (+15.4%) despite sitting higher in the bracket.</div>
+      <div class="takeaway"><b>Almost every returning team earned more</b> — of the 26 nations that played in both tournaments, all but one took home a bigger total payout in 2026, even teams that finished at the exact same stage both times.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CODE & DATA ================= -->
+<section id="code">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">05 — Methodology &amp; Code</div>
+      <h2>How these numbers were computed</h2>
+      <p>Every figure on this page is generated — not hand-typed — from two results
+        workbooks and FIFA's official year-specific prize structure. Full source below.</p>
+    </div>
+
+    <ul class="sources card" style="margin-bottom:24px; list-style:none; padding:24px">
+      <li><b>Match results:</b> compiled from FIFA, Yahoo Sports, and World Cup Watch Live, team-by-team, match-by-match.</li>
+      <li><b>Prize tiers:</b> FIFA Council announcements (April 2022 for Qatar; December 2025 / April 2026 for the 2026 edition).</li>
+      <li><b>"Actual computed total"</b> is a real sum of every team's Base Guarantee + Performance Prize from the results data — not FIFA's theoretical even-bracket headline number, which assumes a fixed team count per tier that real brackets rarely produce exactly.</li>
+    </ul>
+
+    <div class="code-card">
+      <div class="code-head">
+        <span>WCComparison.py — loads results, scores payouts, renders charts</span>
+        <button class="copy-btn" data-copy-target="code-block">Copy code</button>
+      </div>
+      <pre class="code-block" id="code-block"><span class="str">&quot;&quot;&quot;
+FIFA World Cup Prize Money — 2022 vs 2026 (script version)
+============================================================
+Standalone Python equivalent of the WC_Prize_Money_2022_vs_2026 notebook.
+Loads both results workbooks, calculates prize money per team, and generates
+all comparison charts as PNG files — no Jupyter required.
+
+Usage:
+    python WCComparison.py
+
+The script looks for the two workbooks in the same folder as this file:
+    WorldCup2022_Results_32Teams.xlsx
+    WorldCup2026_Results_48Teams.xlsx
+
+Requires: pandas, numpy, matplotlib, openpyxl
+    pip install pandas numpy matplotlib openpyxl
+&quot;&quot;&quot;</span>
+
+<span class="kw">import</span> sys
+<span class="kw">from</span> pathlib <span class="kw">import</span> Path
+
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+
+<span class="com"># ---------------------------------------------------------------------------</span>
+<span class="com"># Styling</span>
+<span class="com"># ---------------------------------------------------------------------------</span>
+
+plt.rcParams.update({
+    <span class="str">&quot;figure.facecolor&quot;</span>: <span class="str">&quot;white&quot;</span>,
+    <span class="str">&quot;axes.facecolor&quot;</span>: <span class="str">&quot;white&quot;</span>,
+    <span class="str">&quot;axes.edgecolor&quot;</span>: <span class="str">&quot;#333333&quot;</span>,
+    <span class="str">&quot;axes.labelcolor&quot;</span>: <span class="str">&quot;#1a1a1a&quot;</span>,
+    <span class="str">&quot;text.color&quot;</span>: <span class="str">&quot;#1a1a1a&quot;</span>,
+    <span class="str">&quot;xtick.color&quot;</span>: <span class="str">&quot;#333333&quot;</span>,
+    <span class="str">&quot;ytick.color&quot;</span>: <span class="str">&quot;#333333&quot;</span>,
+    <span class="str">&quot;font.size&quot;</span>: <span class="num">11</span>,
+    <span class="str">&quot;axes.titleweight&quot;</span>: <span class="str">&quot;bold&quot;</span>,
+    <span class="str">&quot;axes.titlesize&quot;</span>: <span class="num">14</span>,
+    <span class="str">&quot;axes.spines.top&quot;</span>: <span class="kw">False</span>,
+    <span class="str">&quot;axes.spines.right&quot;</span>: <span class="kw">False</span>,
+})
+
+NAVY, GOLD, GREY, RED = <span class="str">&quot;#16274d&quot;</span>, <span class="str">&quot;#d4af37&quot;</span>, <span class="str">&quot;#9aa4b2&quot;</span>, <span class="str">&quot;#b3423a&quot;</span>
+
+<span class="com"># ---------------------------------------------------------------------------</span>
+<span class="com"># Tournament configuration — official FIFA prize structures</span>
+<span class="com"># ---------------------------------------------------------------------------</span>
+
+TOURNAMENTS = {
+    <span class="num">2022</span>: {
+        <span class="str">&quot;label&quot;</span>: <span class="str">&quot;Qatar 2022 (32 teams)&quot;</span>,
+        <span class="str">&quot;sheet&quot;</span>: <span class="str">&quot;WC22 Results&quot;</span>,
+        <span class="str">&quot;match_cols&quot;</span>: [<span class="str">&quot;M1&quot;</span>, <span class="str">&quot;M2&quot;</span>, <span class="str">&quot;M3&quot;</span>, <span class="str">&quot;M4 (R16)&quot;</span>, <span class="str">&quot;M5 (QF)&quot;</span>, <span class="str">&quot;M6 (SF)&quot;</span>, <span class="str">&quot;M7 (Final/3rd)&quot;</span>],
+        <span class="str">&quot;base_guarantee&quot;</span>: <span class="num">1_500_000</span>,
+        <span class="str">&quot;performance_prize&quot;</span>: {
+            <span class="str">&quot;Champion&quot;</span>: <span class="num">42_000_000</span>, <span class="str">&quot;Runner-up&quot;</span>: <span class="num">30_000_000</span>, <span class="str">&quot;3rd Place&quot;</span>: <span class="num">27_000_000</span>,
+            <span class="str">&quot;4th Place&quot;</span>: <span class="num">25_000_000</span>, <span class="str">&quot;Quarterfinal&quot;</span>: <span class="num">17_000_000</span>, <span class="str">&quot;Round of 16&quot;</span>: <span class="num">13_000_000</span>,
+            <span class="str">&quot;Group Stage&quot;</span>: <span class="num">9_000_000</span>,
+        },
+        <span class="str">&quot;official_pool&quot;</span>: <span class="num">440_000_000</span>,
+        <span class="str">&quot;official_team_count&quot;</span>: <span class="num">32</span>,
+    },
+    <span class="num">2026</span>: {
+        <span class="str">&quot;label&quot;</span>: <span class="str">&quot;USA/Canada/Mexico 2026 (48 teams)&quot;</span>,
+        <span class="str">&quot;sheet&quot;</span>: <span class="str">&quot;WC26 Results&quot;</span>,
+        <span class="str">&quot;match_cols&quot;</span>: [<span class="str">&quot;M1&quot;</span>, <span class="str">&quot;M2&quot;</span>, <span class="str">&quot;M3&quot;</span>, <span class="str">&quot;M4 (R32)&quot;</span>, <span class="str">&quot;M5 (R16)&quot;</span>, <span class="str">&quot;M6 (QF)&quot;</span>, <span class="str">&quot;M7 (SF)&quot;</span>, <span class="str">&quot;M8 (Final/3rd)&quot;</span>],
+        <span class="str">&quot;base_guarantee&quot;</span>: <span class="num">2_500_000</span> + <span class="num">10_000_000</span>,
+        <span class="str">&quot;performance_prize&quot;</span>: {
+            <span class="str">&quot;Champion&quot;</span>: <span class="num">50_000_000</span>, <span class="str">&quot;Runner-up&quot;</span>: <span class="num">33_000_000</span>, <span class="str">&quot;3rd Place&quot;</span>: <span class="num">29_000_000</span>,
+            <span class="str">&quot;4th Place&quot;</span>: <span class="num">27_000_000</span>, <span class="str">&quot;Quarterfinal&quot;</span>: <span class="num">19_000_000</span>, <span class="str">&quot;Round of 16&quot;</span>: <span class="num">15_000_000</span>,
+            <span class="str">&quot;Round of 32&quot;</span>: <span class="num">11_000_000</span>, <span class="str">&quot;Group Stage&quot;</span>: <span class="num">9_000_000</span>,
+        },
+        <span class="str">&quot;official_pool&quot;</span>: <span class="num">871_000_000</span>,
+        <span class="str">&quot;official_team_count&quot;</span>: <span class="num">48</span>,
+    },
+}
+
+STAGE_ORDER = [<span class="str">&quot;Champion&quot;</span>, <span class="str">&quot;Runner-up&quot;</span>, <span class="str">&quot;3rd Place&quot;</span>, <span class="str">&quot;4th Place&quot;</span>,
+               <span class="str">&quot;Quarterfinal&quot;</span>, <span class="str">&quot;Round of 16&quot;</span>, <span class="str">&quot;Round of 32&quot;</span>, <span class="str">&quot;Group Stage&quot;</span>]
+STAGE_COL = <span class="str">&quot;Furthest Stage Reached&quot;</span>
+DATA_FILES = {
+    <span class="num">2022</span>: <span class="str">&quot;WorldCup2022_Results_32Teams.xlsx&quot;</span>,
+    <span class="num">2026</span>: <span class="str">&quot;WorldCup2026_Results_48Teams.xlsx&quot;</span>,
+}
+
+
+<span class="com"># ---------------------------------------------------------------------------</span>
+<span class="com"># Data loading and scoring</span>
+<span class="com"># ---------------------------------------------------------------------------</span>
+
+<span class="kw">def</span> load_and_score(path: str, year: int) -&gt; pd.DataFrame:
+    cfg = TOURNAMENTS[year]
+    df = pd.read_excel(path, sheet_name=cfg[<span class="str">&quot;sheet&quot;</span>])
+
+    unknown = set(df[STAGE_COL].dropna().unique()) - set(cfg[<span class="str">&quot;performance_prize&quot;</span>])
+    <span class="kw">if</span> unknown:
+        <span class="kw">raise</span> ValueError(<span class="str">f&quot;{year}: unrecognized stage label(s): {unknown}&quot;</span>)
+
+    df[<span class="str">&quot;Year&quot;</span>] = year
+    df[<span class="str">&quot;Performance Prize (USD)&quot;</span>] = df[STAGE_COL].map(cfg[<span class="str">&quot;performance_prize&quot;</span>])
+    df[<span class="str">&quot;Base Guarantee (USD)&quot;</span>] = cfg[<span class="str">&quot;base_guarantee&quot;</span>]
+    df[<span class="str">&quot;Total Payout (USD)&quot;</span>] = df[<span class="str">&quot;Performance Prize (USD)&quot;</span>] + df[<span class="str">&quot;Base Guarantee (USD)&quot;</span>]
+
+    present_cols = [c <span class="kw">for</span> c <span class="kw">in</span> cfg[<span class="str">&quot;match_cols&quot;</span>] <span class="kw">if</span> c <span class="kw">in</span> df.columns]
+    results = df[present_cols]
+    df[<span class="str">&quot;Wins&quot;</span>] = (results == <span class="str">&quot;W&quot;</span>).sum(axis=<span class="num">1</span>)
+    df[<span class="str">&quot;Draws&quot;</span>] = (results == <span class="str">&quot;D&quot;</span>).sum(axis=<span class="num">1</span>)
+    df[<span class="str">&quot;Losses&quot;</span>] = (results == <span class="str">&quot;L&quot;</span>).sum(axis=<span class="num">1</span>)
+    df[<span class="str">&quot;Matches Played&quot;</span>] = df[<span class="str">&quot;Wins&quot;</span>] + df[<span class="str">&quot;Draws&quot;</span>] + df[<span class="str">&quot;Losses&quot;</span>]
+    <span class="kw">return</span> df
+
+
+<span class="com"># ---------------------------------------------------------------------------</span>
+<span class="com"># Charts</span>
+<span class="com"># ---------------------------------------------------------------------------</span>
+
+<span class="kw">def</span> chart_tier_comparison(df22, df26, out_dir: Path):
+    prize_2022 = [TOURNAMENTS[<span class="num">2022</span>][<span class="str">&quot;performance_prize&quot;</span>].get(t, np.nan) <span class="kw">for</span> t <span class="kw">in</span> STAGE_ORDER]
+    prize_2026 = [TOURNAMENTS[<span class="num">2026</span>][<span class="str">&quot;performance_prize&quot;</span>].get(t, np.nan) <span class="kw">for</span> t <span class="kw">in</span> STAGE_ORDER]
+
+    x = np.arange(len(STAGE_ORDER))
+    width = <span class="num">0.38</span>
+
+    fig, ax = plt.subplots(figsize=(<span class="num">11</span>, <span class="num">6</span>))
+    bars22 = ax.bar(x - width/<span class="num">2</span>, np.array(prize_2022)/1e6, width, label=<span class="str">&quot;2022 Qatar&quot;</span>, color=NAVY)
+    bars26 = ax.bar(x + width/<span class="num">2</span>, np.array(prize_2026)/1e6, width, label=<span class="str">&quot;2026 USA/CAN/MEX&quot;</span>, color=GOLD)
+
+    <span class="kw">for</span> bars <span class="kw">in</span> (bars22, bars26):
+        <span class="kw">for</span> b <span class="kw">in</span> bars:
+            h = b.get_height()
+            <span class="kw">if</span> <span class="kw">not</span> np.isnan(h):
+                ax.annotate(<span class="str">f&quot;${h:.0f}M&quot;</span>, (b.get_x() + b.get_width()/<span class="num">2</span>, h),
+                            ha=<span class="str">&quot;center&quot;</span>, va=<span class="str">&quot;bottom&quot;</span>, fontsize=<span class="num">9</span>, fontweight=<span class="str">&quot;bold&quot;</span>)
+
+    ax.set_xticks(x)
+    ax.set_xticklabels(STAGE_ORDER, rotation=<span class="num">20</span>, ha=<span class="str">&quot;right&quot;</span>)
+    ax.set_ylabel(<span class="str">&quot;Performance Prize (USD, millions)&quot;</span>)
+    ax.set_title(<span class="str">&quot;FIFA World Cup Prize Money by Finishing Tier: 2022 vs 2026&quot;</span>)
+    ax.legend(frameon=<span class="kw">False</span>)
+    ax.axvspan(<span class="num">5.62</span>, <span class="num">6.38</span>, color=GOLD, alpha=<span class="num">0.08</span>)
+    ax.text(<span class="num">6</span>, max(prize_2026)/1e6 * <span class="num">0.15</span>, <span class="str">&quot;New tier\nin 2026&quot;</span>, ha=<span class="str">&quot;center&quot;</span>, fontsize=<span class="num">9</span>,
+            color=<span class="str">&quot;#8a6d1a&quot;</span>, fontweight=<span class="str">&quot;bold&quot;</span>)
+    plt.tight_layout()
+    plt.savefig(out_dir / <span class="str">&quot;chart_tier_comparison.png&quot;</span>, dpi=<span class="num">160</span>, bbox_inches=<span class="str">&quot;tight&quot;</span>)
+    plt.close(fig)
+
+
+<span class="kw">def</span> chart_headline_growth(df22, df26, out_dir: Path):
+    actual_total_2022 = df22[<span class="str">&quot;Total Payout (USD)&quot;</span>].sum()
+    actual_total_2026 = df26[<span class="str">&quot;Total Payout (USD)&quot;</span>].sum()
+    official_2022 = TOURNAMENTS[<span class="num">2022</span>][<span class="str">&quot;official_pool&quot;</span>]
+    official_2026 = TOURNAMENTS[<span class="num">2026</span>][<span class="str">&quot;official_pool&quot;</span>]
+
+    champion_2022 = df22.loc[df22[STAGE_COL] == <span class="str">&quot;Champion&quot;</span>, <span class="str">&quot;Total Payout (USD)&quot;</span>].iloc[<span class="num">0</span>]
+    champion_2026 = df26.loc[df26[STAGE_COL] == <span class="str">&quot;Champion&quot;</span>, <span class="str">&quot;Total Payout (USD)&quot;</span>].iloc[<span class="num">0</span>]
+    champion_team_2022 = df22.loc[df22[STAGE_COL] == <span class="str">&quot;Champion&quot;</span>, <span class="str">&quot;Team&quot;</span>].iloc[<span class="num">0</span>]
+    champion_team_2026 = df26.loc[df26[STAGE_COL] == <span class="str">&quot;Champion&quot;</span>, <span class="str">&quot;Team&quot;</span>].iloc[<span class="num">0</span>]
+
+    fig, axes = plt.subplots(<span class="num">1</span>, <span class="num">2</span>, figsize=(<span class="num">13</span>, <span class="num">5.5</span>))
+    years = [<span class="str">&quot;2022&quot;</span>, <span class="str">&quot;2026&quot;</span>]
+
+    ax = axes[<span class="num">0</span>]
+    x = np.arange(<span class="num">2</span>)
+    width = <span class="num">0.35</span>
+    actual_vals = [actual_total_2022/1e6, actual_total_2026/1e6]
+    official_vals = [official_2022/1e6, official_2026/1e6]
+
+    bars_actual = ax.bar(x - width/<span class="num">2</span>, actual_vals, width, label=<span class="str">&quot;Actual (this dataset)&quot;</span>, color=[NAVY, GOLD])
+    bars_official = ax.bar(x + width/<span class="num">2</span>, official_vals, width, label=<span class="str">&quot;FIFA official headline&quot;</span>, color=GREY, alpha=<span class="num">0.6</span>)
+
+    <span class="kw">for</span> b, v <span class="kw">in</span> zip(bars_actual, actual_vals):
+        ax.annotate(<span class="str">f&quot;${v:,.0f}M&quot;</span>, (b.get_x()+b.get_width()/<span class="num">2</span>, v), ha=<span class="str">&quot;center&quot;</span>, va=<span class="str">&quot;bottom&quot;</span>,
+                    fontsize=<span class="num">10</span>, fontweight=<span class="str">&quot;bold&quot;</span>)
+    <span class="kw">for</span> b, v <span class="kw">in</span> zip(bars_official, official_vals):
+        ax.annotate(<span class="str">f&quot;${v:,.0f}M&quot;</span>, (b.get_x()+b.get_width()/<span class="num">2</span>, v), ha=<span class="str">&quot;center&quot;</span>, va=<span class="str">&quot;bottom&quot;</span>,
+                    fontsize=<span class="num">9</span>, color=<span class="str">&quot;#555555&quot;</span>)
+
+    pct_actual = (actual_vals[<span class="num">1</span>]-actual_vals[<span class="num">0</span>])/actual_vals[<span class="num">0</span>]*<span class="num">100</span>
+    ax.set_xticks(x)
+    ax.set_xticklabels(years)
+    ax.set_title(<span class="str">f&quot;Total Distributed  (actual: +{pct_actual:.0f}%)&quot;</span>)
+    ax.set_ylabel(<span class="str">&quot;USD, millions&quot;</span>)
+    ax.legend(frameon=<span class="kw">False</span>, fontsize=<span class="num">9</span>)
+    ax.set_ylim(<span class="num">0</span>, max(actual_vals + official_vals) * <span class="num">1.25</span>)
+
+    ax = axes[<span class="num">1</span>]
+    champ_vals = [champion_2022/1e6, champion_2026/1e6]
+    bars = ax.bar(years, champ_vals, color=[NAVY, GOLD], width=<span class="num">0.5</span>)
+    <span class="kw">for</span> b, v, team <span class="kw">in</span> zip(bars, champ_vals, [champion_team_2022, champion_team_2026]):
+        ax.annotate(<span class="str">f&quot;${v:,.1f}M\n({team})&quot;</span>, (b.get_x()+b.get_width()/<span class="num">2</span>, v), ha=<span class="str">&quot;center&quot;</span>, va=<span class="str">&quot;bottom&quot;</span>,
+                    fontsize=<span class="num">10</span>, fontweight=<span class="str">&quot;bold&quot;</span>)
+    pct_champ = (champ_vals[<span class="num">1</span>]-champ_vals[<span class="num">0</span>])/champ_vals[<span class="num">0</span>]*<span class="num">100</span>
+    ax.set_title(<span class="str">f&quot;Champion&#x27;s Actual Total Payout  (+{pct_champ:.0f}%)&quot;</span>)
+    ax.set_ylabel(<span class="str">&quot;USD, millions&quot;</span>)
+    ax.set_ylim(<span class="num">0</span>, max(champ_vals)*<span class="num">1.3</span>)
+
+    plt.suptitle(<span class="str">&quot;FIFA World Cup: Realistic Financial Growth, 2022 -&gt; 2026\n&quot;</span>
+                 <span class="str">&quot;(based on actual tournament results, not FIFA&#x27;s nominal bracket assumption)&quot;</span>,
+                 fontsize=<span class="num">14</span>, fontweight=<span class="str">&quot;bold&quot;</span>, y=<span class="num">1.06</span>)
+    plt.tight_layout()
+    plt.savefig(out_dir / <span class="str">&quot;chart_headline_growth.png&quot;</span>, dpi=<span class="num">160</span>, bbox_inches=<span class="str">&quot;tight&quot;</span>)
+    plt.close(fig)
+
+    print(<span class="str">f&quot;2022: actual computed total ${actual_total_2022:,.0f} vs FIFA official ${official_2022:,.0f}  &quot;</span>
+          <span class="str">f&quot;(gap: ${actual_total_2022 - official_2022:,.0f})&quot;</span>)
+    print(<span class="str">f&quot;2026: actual computed total ${actual_total_2026:,.0f} vs FIFA official ${official_2026:,.0f}  &quot;</span>
+          <span class="str">f&quot;(gap: ${actual_total_2026 - official_2026:,.0f})&quot;</span>)
+
+
+<span class="kw">def</span> chart_payout_distribution(df22, df26, out_dir: Path):
+    fig, ax = plt.subplots(figsize=(<span class="num">9</span>, <span class="num">6</span>))
+    data = [df22[<span class="str">&quot;Total Payout (USD)&quot;</span>]/1e6, df26[<span class="str">&quot;Total Payout (USD)&quot;</span>]/1e6]
+    bp = ax.boxplot(data, tick_labels=[<span class="str">&quot;2022 (32 teams)&quot;</span>, <span class="str">&quot;2026 (48 teams)&quot;</span>], patch_artist=<span class="kw">True</span>,
+                     widths=<span class="num">0.5</span>, showmeans=<span class="kw">True</span>,
+                     meanprops=dict(marker=<span class="str">&quot;D&quot;</span>, markerfacecolor=<span class="str">&quot;white&quot;</span>, markeredgecolor=<span class="str">&quot;black&quot;</span>))
+    <span class="kw">for</span> patch, color <span class="kw">in</span> zip(bp[<span class="str">&quot;boxes&quot;</span>], [NAVY, GOLD]):
+        patch.set_facecolor(color)
+        patch.set_alpha(<span class="num">0.85</span>)
+
+    rng = np.random.default_rng(<span class="num">42</span>)
+    <span class="kw">for</span> i, vals <span class="kw">in</span> enumerate(data, start=<span class="num">1</span>):
+        jitter = rng.uniform(-<span class="num">0.08</span>, <span class="num">0.08</span>, size=len(vals))
+        ax.scatter(np.full(len(vals), i) + jitter, vals, color=<span class="str">&quot;black&quot;</span>, alpha=<span class="num">0.35</span>, s=<span class="num">18</span>, zorder=<span class="num">3</span>)
+
+    ax.set_ylabel(<span class="str">&quot;Total Payout (USD, millions)&quot;</span>)
+    ax.set_title(<span class="str">&quot;Distribution of Team Payouts: 2022 vs 2026&quot;</span>)
+    plt.tight_layout()
+    plt.savefig(out_dir / <span class="str">&quot;chart_payout_distribution.png&quot;</span>, dpi=<span class="num">160</span>, bbox_inches=<span class="str">&quot;tight&quot;</span>)
+    plt.close(fig)
+
+
+<span class="kw">def</span> chart_tier_totals(df22, df26, out_dir: Path) -&gt; pd.DataFrame:
+    rows = []
+    <span class="kw">for</span> stage <span class="kw">in</span> STAGE_ORDER:
+        n22 = int((df22[STAGE_COL] == stage).sum()) <span class="kw">if</span> stage <span class="kw">in</span> TOURNAMENTS[<span class="num">2022</span>][<span class="str">&quot;performance_prize&quot;</span>] <span class="kw">else</span> <span class="kw">None</span>
+        n26 = int((df26[STAGE_COL] == stage).sum()) <span class="kw">if</span> stage <span class="kw">in</span> TOURNAMENTS[<span class="num">2026</span>][<span class="str">&quot;performance_prize&quot;</span>] <span class="kw">else</span> <span class="kw">None</span>
+        sub22 = n22 * TOURNAMENTS[<span class="num">2022</span>][<span class="str">&quot;performance_prize&quot;</span>][stage] <span class="kw">if</span> n22 <span class="kw">is</span> <span class="kw">not</span> <span class="kw">None</span> <span class="kw">else</span> np.nan
+        sub26 = n26 * TOURNAMENTS[<span class="num">2026</span>][<span class="str">&quot;performance_prize&quot;</span>][stage] <span class="kw">if</span> n26 <span class="kw">is</span> <span class="kw">not</span> <span class="kw">None</span> <span class="kw">else</span> np.nan
+        rows.append({<span class="str">&quot;Stage&quot;</span>: stage, <span class="str">&quot;2022 Teams&quot;</span>: n22, <span class="str">&quot;2022 Tier Total (USD)&quot;</span>: sub22,
+                     <span class="str">&quot;2026 Teams&quot;</span>: n26, <span class="str">&quot;2026 Tier Total (USD)&quot;</span>: sub26})
+    tier_df = pd.DataFrame(rows)
+
+    fig, ax = plt.subplots(figsize=(<span class="num">11</span>, <span class="num">6</span>))
+    x = np.arange(len(STAGE_ORDER))
+    width = <span class="num">0.38</span>
+    vals22 = (tier_df[<span class="str">&quot;2022 Tier Total (USD)&quot;</span>] / 1e6).values
+    vals26 = (tier_df[<span class="str">&quot;2026 Tier Total (USD)&quot;</span>] / 1e6).values
+
+    bars22 = ax.bar(x - width/<span class="num">2</span>, vals22, width, label=<span class="str">&quot;2022 Qatar&quot;</span>, color=NAVY)
+    bars26 = ax.bar(x + width/<span class="num">2</span>, vals26, width, label=<span class="str">&quot;2026 USA/CAN/MEX&quot;</span>, color=GOLD)
+
+    <span class="kw">for</span> bars, counts <span class="kw">in</span> ((bars22, tier_df[<span class="str">&quot;2022 Teams&quot;</span>]), (bars26, tier_df[<span class="str">&quot;2026 Teams&quot;</span>])):
+        <span class="kw">for</span> b, n <span class="kw">in</span> zip(bars, counts):
+            h = b.get_height()
+            <span class="kw">if</span> <span class="kw">not</span> np.isnan(h):
+                label = <span class="str">f&quot;${h:.0f}M&quot;</span> + (<span class="str">f&quot;\n({int(n)} teams)&quot;</span> <span class="kw">if</span> pd.notna(n) <span class="kw">else</span> <span class="str">&quot;&quot;</span>)
+                ax.annotate(label, (b.get_x() + b.get_width()/<span class="num">2</span>, h), ha=<span class="str">&quot;center&quot;</span>, va=<span class="str">&quot;bottom&quot;</span>,
+                            fontsize=<span class="num">8</span>, fontweight=<span class="str">&quot;bold&quot;</span>)
+
+    ax.set_xticks(x)
+    ax.set_xticklabels(STAGE_ORDER, rotation=<span class="num">20</span>, ha=<span class="str">&quot;right&quot;</span>)
+    ax.set_ylabel(<span class="str">&quot;Total Paid to Tier (USD, millions)&quot;</span>)
+    ax.set_title(<span class="str">&quot;Total FIFA Payout by Tier: 2022 vs 2026\n&quot;</span>
+                 <span class="str">&quot;(sum of performance prizes across every team that finished in that tier)&quot;</span>)
+    ax.legend(frameon=<span class="kw">False</span>)
+    plt.tight_layout()
+    plt.savefig(out_dir / <span class="str">&quot;chart_tier_totals.png&quot;</span>, dpi=<span class="num">160</span>, bbox_inches=<span class="str">&quot;tight&quot;</span>)
+    plt.close(fig)
+    <span class="kw">return</span> tier_df
+
+
+<span class="kw">def</span> chart_wins_vs_payout(df22, df26, out_dir: Path):
+    fig, ax = plt.subplots(figsize=(<span class="num">9</span>, <span class="num">6</span>))
+    ax.scatter(df22[<span class="str">&quot;Wins&quot;</span>], df22[<span class="str">&quot;Total Payout (USD)&quot;</span>]/1e6, color=NAVY, s=<span class="num">70</span>, alpha=<span class="num">0.8</span>,
+               label=<span class="str">&quot;2022&quot;</span>, edgecolor=<span class="str">&quot;white&quot;</span>)
+    ax.scatter(df26[<span class="str">&quot;Wins&quot;</span>], df26[<span class="str">&quot;Total Payout (USD)&quot;</span>]/1e6, color=GOLD, s=<span class="num">70</span>, alpha=<span class="num">0.8</span>,
+               label=<span class="str">&quot;2026&quot;</span>, edgecolor=<span class="str">&quot;white&quot;</span>)
+    ax.set_xlabel(<span class="str">&quot;Total Wins&quot;</span>)
+    ax.set_ylabel(<span class="str">&quot;Total Payout (USD, millions)&quot;</span>)
+    ax.set_title(<span class="str">&quot;Wins vs. Total FIFA Payout, by Team&quot;</span>)
+    ax.legend(frameon=<span class="kw">False</span>)
+    plt.tight_layout()
+    plt.savefig(out_dir / <span class="str">&quot;chart_wins_vs_payout.png&quot;</span>, dpi=<span class="num">160</span>, bbox_inches=<span class="str">&quot;tight&quot;</span>)
+    plt.close(fig)
+
+
+<span class="com"># ---------------------------------------------------------------------------</span>
+<span class="com"># Main</span>
+<span class="com"># ---------------------------------------------------------------------------</span>
+
+<span class="kw">def</span> main():
+    base_dir = Path(__file__).resolve().parent
+    path_2022 = base_dir / DATA_FILES[<span class="num">2022</span>]
+    path_2026 = base_dir / DATA_FILES[<span class="num">2026</span>]
+    out_dir = base_dir / <span class="str">&quot;output&quot;</span>
+    out_dir.mkdir(parents=<span class="kw">True</span>, exist_ok=<span class="kw">True</span>)
+
+    <span class="kw">for</span> p <span class="kw">in</span> (path_2022, path_2026):
+        <span class="kw">if</span> <span class="kw">not</span> p.exists():
+            print(<span class="str">f&quot;File not found: {p}&quot;</span>)
+            sys.exit(<span class="num">1</span>)
+
+    df22 = load_and_score(str(path_2022), <span class="num">2022</span>)
+    df26 = load_and_score(str(path_2026), <span class="num">2026</span>)
+
+    print(<span class="str">f&quot;Loaded {len(df22)} teams (2022) and {len(df26)} teams (2026)\n&quot;</span>)
+
+    chart_tier_comparison(df22, df26, out_dir)
+    print(<span class="str">&quot;Saved chart_tier_comparison.png&quot;</span>)
+
+    chart_headline_growth(df22, df26, out_dir)
+    print(<span class="str">&quot;Saved chart_headline_growth.png&quot;</span>)
+
+    chart_payout_distribution(df22, df26, out_dir)
+    print(<span class="str">&quot;Saved chart_payout_distribution.png&quot;</span>)
+
+    tier_df = chart_tier_totals(df22, df26, out_dir)
+    print(<span class="str">&quot;Saved chart_tier_totals.png&quot;</span>)
+    print(<span class="str">&quot;\nTier totals:&quot;</span>)
+    print(tier_df.to_string(index=<span class="kw">False</span>))
+
+    chart_wins_vs_payout(df22, df26, out_dir)
+    print(<span class="str">&quot;\nSaved chart_wins_vs_payout.png&quot;</span>)
+
+    print(<span class="str">f&quot;\nAll charts saved to: {out_dir}&quot;</span>)
+
+
+<span class="kw">if</span> __name__ == <span class="str">&quot;__main__&quot;</span>:
+    main()</pre>
+    </div>
+    <p style="margin-top:14px"><a class="btn secondary" href="https://github.com/infrabeam1927/world-cup-payout-analyzer" target="_blank" rel="noopener">View full repository on GitHub →</a></p>
+  </div>
+</section>
+
+<!-- ================= LINKEDIN CAPTION ================= -->
+<section id="linkedin" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">Share this</div>
+      <h2>Ready-to-post LinkedIn caption</h2>
+      <p>Copy this, attach a screenshot of the dashboard above, and link to this page.</p>
+    </div>
+    <div class="li-card">
+      <div class="li-head">
+        <strong>LinkedIn post draft</strong>
+        <button class="copy-btn" data-copy-target="li-text">Copy caption</button>
+      </div>
+      <div class="li-text" id="li-text">I pulled every match result from the 2022 and 2026 FIFA World Cups and computed each team's actual prize money — not FIFA's headline number, the real one, tier by tier.
+
+Some things that stood out:
+
+→ The official prize pool nearly doubled: $440M → $871M (+98%), mostly from expanding 32 → 48 teams
+→ The base guarantee paid to every qualified team grew +733% ($1.5M → $12.5M) — FIFA raised the floor for everyone, not just the teams that go deep
+→ Of the 26 nations that played in both tournaments, all but one earned more in 2026 than in 2022 — including teams that exited at the exact same stage both times
+→ Spain's champion payout ($62.5M) blew past Argentina's 2022 total ($43.5M)
+→ The new Round of 32 round is the biggest structural change in the bracket — it changes how the performance pool splits across tiers
+
+Full interactive breakdown (with a team-by-team earnings lookup) and all the code: [link]
+
+#FIFA #WorldCup2026 #DataAnalysis #SportsBusiness #SportsAnalytics</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Built from FIFA's official prize structures and real tournament results · Not affiliated with FIFA.</div>
+    <div style="margin-top:6px">© <span id="year"></span> World Cup Payout Analyzer</div>
+  </div>
+</footer>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
