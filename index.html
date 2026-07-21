@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FIFA World Cup Prize Money: 2022 vs 2026 — Payout Dashboard</title>
-<meta name="description" content="How FIFA's World Cup prize money grew from Qatar 2022 to the 2026 North America edition — and which teams gained the most, based on actual tournament results.">
+<title>FIFA World Cup Prize Money: 2022 vs 2026 Payout Dashboard</title>
+<meta name="description" content="How FIFA's World Cup prize money grew from Qatar 2022 to the 2026 North America edition, and which teams gained the most, based on actual tournament results.">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="FIFA World Cup Prize Money: 2022 vs 2026">
-<meta property="og:description" content="The prize pool nearly doubled and almost every team took home more — an interactive breakdown with real tournament data, charts, and code.">
+<meta property="og:description" content="The prize pool nearly doubled and almost every team took home more. An interactive breakdown with real tournament data, charts, and code.">
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚽</text></svg>">
 <link rel="stylesheet" href="assets/style.css">
@@ -32,10 +32,10 @@
 <header class="hero">
   <div class="wrap">
     <span class="eyebrow">Data case study · Qatar 2022 → USA/Canada/Mexico 2026</span>
-    <h1>The World Cup prize pool<br>nearly <span class="accent">doubled</span> — and almost<br>every team got paid more.</h1>
+    <h1>The World Cup prize pool<br>nearly <span class="accent">doubled</span>, and almost<br>every team got paid more.</h1>
     <p class="lede">
       A team-by-team breakdown of FIFA's official prize money structure across two
-      tournaments, built from real match results — not FIFA's nominal bracket assumption.
+      tournaments, built from real match results, not FIFA's nominal bracket assumption.
     </p>
     <div class="meta">32 teams (2022) → 48 teams (2026) · every figure below is computed from the underlying dataset, not estimated</div>
     <div class="hero-ctas">
@@ -50,15 +50,15 @@
 <section id="growth">
   <div class="wrap">
     <div class="section-head">
-      <div class="tag">01 — The Growth Case</div>
+      <div class="tag">01 · The Growth Case</div>
       <h2>Every finishing tier pays more in 2026</h2>
-      <p>FIFA didn't just add more teams — it raised the performance prize at nearly
+      <p>FIFA didn't just add more teams. It raised the performance prize at nearly
         every stage of the bracket, and added an entirely new paid round.</p>
     </div>
 
     <div class="card" style="margin-bottom:24px">
       <div class="chart-title">Performance prize by finishing stage</div>
-      <div class="chart-sub">Per-team prize money at each stage — the base guarantee (paid to every team regardless of result) is on top of these figures</div>
+      <div class="chart-sub">Per-team prize money at each stage. The base guarantee (paid to every team regardless of result) is on top of these figures</div>
       <div class="legend">
         <div class="item"><span class="swatch y2022"></span>2022 Qatar (32 teams)</div>
         <div class="item"><span class="swatch y2026"></span>2026 USA/Canada/Mexico (48 teams)</div>
@@ -68,7 +68,7 @@
 
     <div class="card">
       <div class="chart-title">Total paid out per tier, across all teams</div>
-      <div class="chart-sub">Sum of every team's performance prize that finished in that tier — using the actual number of teams in each tier, not FIFA's theoretical even split</div>
+      <div class="chart-sub">Sum of every team's performance prize that finished in that tier, using the actual number of teams in each tier, not FIFA's theoretical even split</div>
       <div class="legend">
         <div class="item"><span class="swatch y2022"></span>2022 Qatar</div>
         <div class="item"><span class="swatch y2026"></span>2026 USA/Canada/Mexico</div>
@@ -82,8 +82,8 @@
 <section id="impact" class="alt">
   <div class="wrap">
     <div class="section-head">
-      <div class="tag">02 — Team Impact</div>
-      <h2>More teams, more money — even for teams that didn't advance further</h2>
+      <div class="tag">02 · Team Impact</div>
+      <h2>More teams, more money, even for teams that didn't advance further</h2>
       <p>26 nations played in both tournaments. Here's how their <em>total</em> payout
         (base guarantee + performance prize) moved between 2022 and 2026.</p>
     </div>
@@ -106,7 +106,7 @@
       </figure>
       <figure class="card">
         <img src="assets/charts/chart_wins_vs_payout.png" alt="Scatter plot of total match wins versus total FIFA payout per team, 2022 and 2026">
-        <figcaption>Wins still correlate with payout — but the 2026 dots sit noticeably higher at every win count, showing the format-wide payout increase.</figcaption>
+        <figcaption>Wins still correlate with payout, but the 2026 dots sit noticeably higher at every win count, showing the format-wide payout increase.</figcaption>
       </figure>
     </div>
   </div>
@@ -116,15 +116,15 @@
 <section id="explorer">
   <div class="wrap">
     <div class="section-head">
-      <div class="tag">03 — Team Explorer</div>
+      <div class="tag">03 · Team Explorer</div>
       <h2>Look up any team's earnings</h2>
       <p>Pick a tournament year and a team to see exactly how their payout breaks down.</p>
     </div>
 
     <div class="explorer-controls">
       <select id="explorer-year" aria-label="Tournament year">
-        <option value="2026">2026 — USA/Canada/Mexico (48 teams)</option>
-        <option value="2022">2022 — Qatar (32 teams)</option>
+        <option value="2026">2026 · USA/Canada/Mexico (48 teams)</option>
+        <option value="2022">2022 · Qatar (32 teams)</option>
       </select>
       <select id="explorer-team" aria-label="Team"></select>
     </div>
@@ -132,7 +132,7 @@
     <div class="card team-card" id="team-card"></div>
 
     <details class="card" id="full-table-details" style="margin-top:24px">
-      <summary style="cursor:pointer; font-weight:700; font-size:15px">Browse the full dataset — all 80 team-tournament rows</summary>
+      <summary style="cursor:pointer; font-weight:700; font-size:15px">Browse the full dataset: all 80 team-tournament rows</summary>
       <div style="overflow-x:auto; margin-top:16px">
         <table id="full-table" style="width:100%; border-collapse:collapse; font-size:13px; white-space:nowrap">
           <thead>
@@ -158,16 +158,16 @@
 <section id="takeaways" class="alt">
   <div class="wrap">
     <div class="section-head">
-      <div class="tag">04 — Key Takeaways</div>
+      <div class="tag">04 · Key Takeaways</div>
       <h2>What the data actually shows</h2>
     </div>
     <div class="takeaways">
-      <div class="takeaway"><b>The nominal prize pool nearly doubled</b> — FIFA's official figures went from $440M (2022) to $871M (2026), a <b>+98%</b> increase, driven mainly by the field expanding from 32 to 48 teams.</div>
-      <div class="takeaway"><b>Base guarantees grew far faster than performance prizes</b> — from $1.5M to $12.5M per qualified team (<b>+733%</b>), reflecting FIFA's decision to raise the floor for every nation, not just those who go deep.</div>
-      <div class="takeaway"><b>The champion's payout grew fastest in absolute terms</b> — Spain's 2026 total ($62.5M) is well above Argentina's 2022 total ($43.5M), even after accounting for the larger base guarantee.</div>
-      <div class="takeaway"><b>Every performance tier grew except Group Stage</b>, which held flat at $9M — meaning an early exit earns relatively less of the overall pie in 2026 than it did in 2022.</div>
-      <div class="takeaway"><b>The new Round of 32 is the biggest structural change</b> — it spreads the performance pool across an extra tier, which is part of why Quarterfinal prize money (+11.8%) grew more slowly than Round of 16 (+15.4%) despite sitting higher in the bracket.</div>
-      <div class="takeaway"><b>Almost every returning team earned more</b> — of the 26 nations that played in both tournaments, all but one took home a bigger total payout in 2026, even teams that finished at the exact same stage both times.</div>
+      <div class="takeaway"><b>The nominal prize pool nearly doubled.</b> FIFA's official figures went from $440M (2022) to $871M (2026), a <b>+98%</b> increase, driven mainly by the field expanding from 32 to 48 teams.</div>
+      <div class="takeaway"><b>Base guarantees grew far faster than performance prizes.</b> They rose from $1.5M to $12.5M per qualified team (<b>+733%</b>), reflecting FIFA's decision to raise the floor for every nation, not just those who go deep.</div>
+      <div class="takeaway"><b>The champion's payout grew fastest in absolute terms.</b> Spain's 2026 total ($62.5M) is well above Argentina's 2022 total ($43.5M), even after accounting for the larger base guarantee.</div>
+      <div class="takeaway"><b>Every performance tier grew except Group Stage</b>, which held flat at $9M. That means an early exit earns relatively less of the overall pie in 2026 than it did in 2022.</div>
+      <div class="takeaway"><b>The new Round of 32 is the biggest structural change.</b> It spreads the performance pool across an extra tier, which is part of why Quarterfinal prize money (+11.8%) grew more slowly than Round of 16 (+15.4%) despite sitting higher in the bracket.</div>
+      <div class="takeaway"><b>Almost every returning team earned more.</b> Of the 26 nations that played in both tournaments, all but one took home a bigger total payout in 2026, even teams that finished at the exact same stage both times.</div>
     </div>
   </div>
 </section>
@@ -176,21 +176,21 @@
 <section id="code">
   <div class="wrap">
     <div class="section-head">
-      <div class="tag">05 — Methodology &amp; Code</div>
+      <div class="tag">05 · Methodology &amp; Code</div>
       <h2>How these numbers were computed</h2>
-      <p>Every figure on this page is generated — not hand-typed — from two results
+      <p>Every figure on this page is generated, not hand-typed, from two results
         workbooks and FIFA's official year-specific prize structure. Full source below.</p>
     </div>
 
     <ul class="sources card" style="margin-bottom:24px; list-style:none; padding:24px">
       <li><b>Match results:</b> compiled from FIFA, Yahoo Sports, and World Cup Watch Live, team-by-team, match-by-match.</li>
       <li><b>Prize tiers:</b> FIFA Council announcements (April 2022 for Qatar; December 2025 / April 2026 for the 2026 edition).</li>
-      <li><b>"Actual computed total"</b> is a real sum of every team's Base Guarantee + Performance Prize from the results data — not FIFA's theoretical even-bracket headline number, which assumes a fixed team count per tier that real brackets rarely produce exactly.</li>
+      <li><b>"Actual computed total"</b> is a real sum of every team's Base Guarantee + Performance Prize from the results data, not FIFA's theoretical even-bracket headline number, which assumes a fixed team count per tier that real brackets rarely produce exactly.</li>
     </ul>
 
     <div class="code-card">
       <div class="code-head">
-        <span>WCComparison.py — loads results, scores payouts, renders charts</span>
+        <span>WCComparison.py: loads results, scores payouts, renders charts</span>
         <button class="copy-btn" data-copy-target="code-block">Copy code</button>
       </div>
       <pre class="code-block" id="code-block"><span class="str">&quot;&quot;&quot;
