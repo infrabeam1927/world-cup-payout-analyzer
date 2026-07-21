@@ -170,6 +170,24 @@ section.alt { background: var(--surface-2); }
 .chart-title { font-size: 15px; font-weight: 700; margin: 0 0 2px; }
 .chart-sub { font-size: 13px; color: var(--text-muted); margin: 0 0 20px; }
 
+/* ---------- Leaderboard (ranked horizontal bars) ---------- */
+.leaderboard { display: flex; flex-direction: column; gap: 8px; }
+.lb-row {
+  display: grid;
+  grid-template-columns: 20px 128px 1fr 62px;
+  align-items: center;
+  gap: 10px;
+}
+.lb-rank { font-size: 12px; font-weight: 700; color: var(--text-muted); text-align: center; }
+.lb-who { display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.lb-who .flag { font-size: 16px; flex: none; }
+.lb-track { position: relative; height: 22px; background: var(--surface-2); border-radius: 5px; overflow: hidden; }
+.lb-fill { position: absolute; left: 0; top: 0; height: 100%; border-radius: 5px; min-width: 3px; transition: filter .15s ease; }
+.lb-fill.y2022 { background: var(--y2022); }
+.lb-fill.y2026 { background: var(--y2026); }
+.lb-fill:hover { filter: brightness(1.12); }
+.lb-value { font-size: 12.5px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+
 .legend { display: flex; gap: 18px; align-items: center; margin-bottom: 4px; flex-wrap: wrap; }
 .legend .item { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--text-secondary); }
 .legend .swatch { width: 10px; height: 10px; border-radius: 3px; flex: none; }

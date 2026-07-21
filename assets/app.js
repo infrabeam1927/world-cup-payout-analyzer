@@ -214,6 +214,43 @@
   }
 
   // ---------------------------------------------------------------------
+  // Leaderboards: top 10 earners per year, ranked horizontal bars
+  // ---------------------------------------------------------------------
+  function renderLeaderboards() {
+    const overallMax = Math.max(...D.teams.map(t => t.totalPayout));
+
+    function build(year, containerId) {
+      const rows = D.teams
+        .filter(t => t.year === year)
+        .sort((a, b) => b.totalPayout - a.totalPayout)
+        .slice(0, 10);
+      const yearClass = year === 2022 ? "y2022" : "y2026";
+
+      const html = rows.map((t, i) => `
+        <div class="lb-row">
+          <span class="lb-rank">${i + 1}</span>
+          <span class="lb-who"><span class="flag">${t.flag}</span><span>${t.team}</span></span>
+          <span class="lb-track">
+            <span class="lb-fill ${yearClass}" style="width:${(t.totalPayout / overallMax * 100).toFixed(1)}%"
+                  data-tip="<b>${t.team} · ${year}</b>${t.stage}, ${fmtUSD(t.totalPayout)} total payout"></span>
+          </span>
+          <span class="lb-value">${fmtUSD(t.totalPayout)}</span>
+        </div>
+      `).join("");
+
+      const el = document.getElementById(containerId);
+      el.innerHTML = html;
+      el.querySelectorAll(".lb-fill[data-tip]").forEach(fill => {
+        fill.addEventListener("mousemove", (e) => showTooltip(e, fill.dataset.tip));
+        fill.addEventListener("mouseleave", hideTooltip);
+      });
+    }
+
+    build(2022, "leaderboard-2022");
+    build(2026, "leaderboard-2026");
+  }
+
+  // ---------------------------------------------------------------------
   // Full dataset table
   // ---------------------------------------------------------------------
   function renderFullTable() {
@@ -272,6 +309,7 @@
     renderTierComparison();
     renderTierTotals();
     renderMovers();
+    renderLeaderboards();
     renderExplorer();
     renderFullTable();
     wireCopyButtons();
