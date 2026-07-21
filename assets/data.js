@@ -117,7 +117,7 @@ window.WC_DATA = {
       "year": 2022,
       "group": "F",
       "stage": "3rd Place",
-      "wins": 3,
+      "wins": 4,
       "draws": 2,
       "losses": 1,
       "baseGuarantee": 1500000,
