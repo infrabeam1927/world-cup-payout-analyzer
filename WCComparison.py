@@ -6,7 +6,11 @@ Loads both results workbooks, calculates prize money per team, and generates
 all comparison charts as PNG files — no Jupyter required.
 
 Usage:
-    python wc_prize_comparison_charts.py <2022_results.xlsx> <2026_results.xlsx> [output_dir]
+    python WCComparison.py
+
+The script looks for the two workbooks in the same folder as this file:
+    WorldCup2022_Results_32Teams.xlsx
+    WorldCup2026_Results_48Teams.xlsx
 
 Requires: pandas, numpy, matplotlib, openpyxl
     pip install pandas numpy matplotlib openpyxl
@@ -76,6 +80,10 @@ TOURNAMENTS = {
 STAGE_ORDER = ["Champion", "Runner-up", "3rd Place", "4th Place",
                "Quarterfinal", "Round of 16", "Round of 32", "Group Stage"]
 STAGE_COL = "Furthest Stage Reached"
+DATA_FILES = {
+    2022: "WorldCup2022_Results_32Teams.xlsx",
+    2026: "WorldCup2026_Results_48Teams.xlsx",
+}
 
 
 # ---------------------------------------------------------------------------
@@ -283,21 +291,19 @@ def chart_wins_vs_payout(df22, df26, out_dir: Path):
 # ---------------------------------------------------------------------------
 
 def main():
-    if len(sys.argv) < 3:
-        print("Usage: python wc_prize_comparison_charts.py <2022_results.xlsx> <2026_results.xlsx> [output_dir]")
-        sys.exit(1)
-
-    path_2022, path_2026 = sys.argv[1], sys.argv[2]
-    out_dir = Path(sys.argv[3]) if len(sys.argv) > 3 else Path.cwd()
+    base_dir = Path(__file__).resolve().parent
+    path_2022 = base_dir / DATA_FILES[2022]
+    path_2026 = base_dir / DATA_FILES[2026]
+    out_dir = base_dir / "output"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     for p in (path_2022, path_2026):
-        if not Path(p).exists():
+        if not p.exists():
             print(f"File not found: {p}")
             sys.exit(1)
 
-    df22 = load_and_score(path_2022, 2022)
-    df26 = load_and_score(path_2026, 2026)
+    df22 = load_and_score(str(path_2022), 2022)
+    df26 = load_and_score(str(path_2026), 2026)
 
     print(f"Loaded {len(df22)} teams (2022) and {len(df26)} teams (2026)\n")
 
