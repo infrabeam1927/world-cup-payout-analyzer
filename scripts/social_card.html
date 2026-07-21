@@ -1,0 +1,78 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1200px; height: 630px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #16274d 0%, #16274d 55%, #1c3164 100%);
+    color: #ffffff;
+    overflow: hidden;
+  }
+  .wrap {
+    width: 1200px; height: 630px; padding: 56px 72px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .top { position: relative; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 19px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: #f2c14e;
+  }
+  h1 {
+    font-size: 46px; line-height: 1.18; font-weight: 800; letter-spacing: -0.02em;
+    margin: 18px 0 0; max-width: 940px;
+  }
+  h1 .accent { color: #eb6834; }
+  .trophy { position: absolute; top: -6px; right: 0; font-size: 68px; }
+  .stats { display: flex; gap: 24px; }
+  .stat {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 16px;
+    padding: 20px 26px;
+    flex: 1;
+  }
+  .stat .label { font-size: 15px; color: rgba(255,255,255,0.65); margin-bottom: 8px; }
+  .stat .value { font-size: 30px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+  .stat .delta { font-size: 16px; font-weight: 700; color: #6fe38a; margin-top: 6px; }
+  .footer {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 19px; color: rgba(255,255,255,0.75);
+  }
+  .footer .brand { font-weight: 700; color: #ffffff; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="trophy">🏆</div>
+      <div class="eyebrow">Data case study · Qatar 2022 → USA/Canada/Mexico 2026</div>
+      <h1>The World Cup prize pool nearly <span class="accent">doubled</span>.<br>Almost every team got paid more.</h1>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="label">Official prize pool</div>
+        <div class="value">$440M → $871M</div>
+        <div class="delta">+98%</div>
+      </div>
+      <div class="stat">
+        <div class="label">Champion's total payout</div>
+        <div class="value">🇦🇷 $43.5M → 🇪🇸 $62.5M</div>
+        <div class="delta">+43.7%</div>
+      </div>
+      <div class="stat">
+        <div class="label">Teams sharing the pool</div>
+        <div class="value">32 → 48</div>
+        <div class="delta">+733% base guarantee</div>
+      </div>
+    </div>
+    <div class="footer">
+      <span><span class="brand">World Cup Payout Analyzer</span> · interactive dashboard, charts &amp; code</span>
+      <span>⚽ built from real match results</span>
+    </div>
+  </div>
+</body>
+</html>
