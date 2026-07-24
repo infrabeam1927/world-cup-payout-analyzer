@@ -1,7 +1,7 @@
 """
 Escape + lightly syntax-highlight WCComparison.py and inject it into index.html,
-replacing the CODE_INJECT_PLACEHOLDER marker inside the <pre id="code-block">.
-Re-run any time WCComparison.py or index.html's surrounding markup changes.
+replacing the contents of <pre id="code-block">. Idempotent: re-run any time
+WCComparison.py changes, whether or not this is the first injection.
 """
 
 import html
@@ -45,14 +45,21 @@ def highlight(code: str) -> str:
     return "".join(out)
 
 
+CODE_BLOCK_RE = re.compile(
+    r'(<pre class="code-block" id="code-block">)[\s\S]*?(</pre>)'
+)
+
+
 def main():
     code = SRC.read_text()
     highlighted = highlight(code)
     index = INDEX.read_text()
-    if "CODE_INJECT_PLACEHOLDER" not in index:
-        raise SystemExit("Placeholder not found in index.html — was it already injected?")
-    index = index.replace("CODE_INJECT_PLACEHOLDER", highlighted, 1)
-    INDEX.write_text(index)
+    new_index, count = CODE_BLOCK_RE.subn(
+        lambda m: m.group(1) + highlighted + m.group(2), index, count=1
+    )
+    if count == 0:
+        raise SystemExit('<pre class="code-block" id="code-block">...</pre> not found in index.html')
+    INDEX.write_text(new_index)
     print(f"Injected {len(code)} chars of highlighted source into index.html")
 
 
